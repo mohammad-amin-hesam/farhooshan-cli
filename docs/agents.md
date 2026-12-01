@@ -5,7 +5,7 @@ Persian: [اتصال ایجنت هوش مصنوعی به فرهوشان](https:/
 ## An agent that can run commands
 
 ```bash
-npm i -g https://www.farhooshan.ir/cli/farhooshan.tgz
+npm i -g farhooshan
 farhooshan login
 farhooshan skill install            # ~/.claude/skills; --project for this folder, --dir for another place
 ```
@@ -15,10 +15,10 @@ The [skill](../skill/SKILL.md) tells the agent which command to use, in which or
 ## MCP on your computer
 
 ```json
-{ "mcpServers": { "farhooshan": { "command": "farhooshan", "args": ["mcp"] } } }
+{ "mcpServers": { "farhooshan": { "command": "npx", "args": ["-y", "farhooshan", "mcp"], "env": { "FARHOOSHAN_API_KEY": "fh_..." } } } }
 ```
 
-Tools: `search_operations`, `describe_operation`, `call_operation`, `wait_for`, `upload_files`, `download_file`, `save_operation_file`.
+`env` is not needed after `farhooshan login`. Tools: `search_operations`, `describe_operation`, `call_operation`, `wait_for`, `upload_files`, `download_file`, `save_operation_file`.
 
 ## Remote MCP
 

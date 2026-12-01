@@ -9,7 +9,7 @@ Everything on farhooshan.ir is available through the `farhooshan` command, paid 
 
 ## Setup
 
-- Installed? `farhooshan --version`. If not: `npm i -g https://www.farhooshan.ir/cli/farhooshan.tgz` (Node 18.17+).
+- Installed? `farhooshan --version`. If not: `npm i -g farhooshan` (Node 18.17+).
 - Signed in? `farhooshan whoami`. If not (exit 3): ask the user to run `farhooshan login`, or to set `FARHOOSHAN_API_KEY` in the environment. Never ask for a key in the chat and never print one.
 
 ## Rules

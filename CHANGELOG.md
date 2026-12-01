@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 - 2026-12-01
+
+- on npm: `npm i -g farhooshan`, or `npx farhooshan` without installing
+- `update` installs from npm
+
 ## 1.0.0 - 2026-12-01
 
 First stable version.

@@ -1,17 +1,62 @@
 {
   "name": "farhooshan",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Farhooshan (farhooshan.ir) from the terminal and from AI agents",
-  "type": "module",
-  "bin": { "farhooshan": "bin/farhooshan.mjs" },
-  "files": ["bin", "skill", "README.md", "LICENSE", "CHANGELOG.md"],
-  "engines": { "node": ">=18.17" },
-  "license": "SEE LICENSE IN LICENSE",
+  "version": "1.0.1",
+  "description": "Farhooshan CLI and MCP server: Persian (Farsi) text to speech, reels, captions, carousels, transcription and 40 AI tools from your terminal and AI agents",
+  "keywords": [
+    "farhooshan",
+    "persian",
+    "farsi",
+    "text-to-speech",
+    "tts",
+    "persian-tts",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-agents",
+    "claude",
+    "cli",
+    "subtitles",
+    "captions",
+    "transcription",
+    "video",
+    "reels",
+    "instagram-carousel",
+    "content-creation"
+  ],
   "homepage": "https://www.farhooshan.ir/developers",
-  "repository": { "type": "git", "url": "git+https://github.com/mohammad-amin-hesam/farhooshan-cli.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohammad-amin-hesam/farhooshan-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mohammad-amin-hesam/farhooshan-cli/issues"
+  },
+  "author": {
+    "name": "Farhooshan",
+    "url": "https://www.farhooshan.ir"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "bin": {
+    "farhooshan": "bin/farhooshan.mjs"
+  },
+  "files": [
+    "bin",
+    "skill",
+    "docs",
+    "README.md",
+    "README.fa.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "scripts": {
-    "test": "node --test \"test/*.test.mjs\"",
-    "sync": "node scripts/sync.mjs"
+    "test": "node --test test/cli.test.mjs"
   }
 }

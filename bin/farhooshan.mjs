@@ -11,7 +11,7 @@ import { Readable } from "node:stream"
 import { pipeline } from "node:stream/promises"
 import { fileURLToPath } from "node:url"
 
-export const VERSION = "1.0.0"
+export const VERSION = "1.0.1"
 const API = (process.env.FARHOOSHAN_API_URL || "https://api.farhooshan.ir").replace(/\/+$/, "")
 const SITE = (process.env.FARHOOSHAN_SITE_URL || "https://www.farhooshan.ir").replace(/\/+$/, "")
 const CONFIG = path.join(
@@ -701,7 +701,7 @@ async function update(_pos, opt) {
   const latest = await res.json()
   if (!newer(latest.version, VERSION)) return print(wantsJson(opt) ? { version: VERSION, upToDate: true } : `farhooshan ${VERSION} is the latest version.`)
   const self = realpathSync(fileURLToPath(import.meta.url))
-  const npmCmd = `npm i -g ${latest.files.tgz.url}`
+  const npmCmd = "npm i -g farhooshan@latest"
   if (opt.check || self.includes(`${path.sep}node_modules${path.sep}`)) return print({ version: VERSION, latest: latest.version, upToDate: false, install: npmCmd })
   const file = await fetch(latest.files.mjs.url, { signal: AbortSignal.timeout(60_000) }).catch(() => null)
   if (!file?.ok) throw new CliError("Download failed.", { code: "NETWORK", exit: EXIT.network })

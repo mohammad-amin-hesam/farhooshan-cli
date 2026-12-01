@@ -16,13 +16,15 @@
 </div>
 
 ```bash
-npm i -g https://www.farhooshan.ir/cli/farhooshan.tgz
+npm i -g farhooshan
 farhooshan login
 ```
 
 <div dir="rtl">
 
 برای سرور و ایجنت، در صفحه [کلید API](https://www.farhooshan.ir/app/api) کلید بسازید و در `FARHOOSHAN_API_KEY` بگذارید. اعتبار از [قیمت‌ها](https://www.farhooshan.ir/pricing) خریده می‌شود.
+
+بدون نصب هم می‌شود: `npx farhooshan help`. پکیج در [npm](https://www.npmjs.com/package/farhooshan) است.
 
 ## استفاده
 
