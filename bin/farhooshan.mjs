@@ -11,7 +11,7 @@ import { Readable } from "node:stream"
 import { pipeline } from "node:stream/promises"
 import { fileURLToPath } from "node:url"
 
-export const VERSION = "1.0.1"
+export const VERSION = "1.1.0"
 const API = (process.env.FARHOOSHAN_API_URL || "https://api.farhooshan.ir").replace(/\/+$/, "")
 const SITE = (process.env.FARHOOSHAN_SITE_URL || "https://www.farhooshan.ir").replace(/\/+$/, "")
 const CONFIG = path.join(
@@ -496,7 +496,13 @@ const tts = async (pos, opt) => {
   const text = await textFrom(pos[0], opt)
   const config = await call("khoshkhanConfig")
   const { voiceKey, quality } = pickVoice(config, opt)
-  const p = await call("khoshkhanPreview", { input: { text } })
+  const style = opt.style || "narration"
+  const known = config.styles?.find((s) => s.key === style)
+  if (config.styles && !known) throw usage(`Unknown style "${style}". Use: ${config.styles.map((s) => s.key).join(", ")}`)
+  if (known && !known.qualities.includes(quality)) throw usage(`Style "${style}" works with quality ${known.qualities.join(", ")}; voice "${voiceKey}" is ${quality}. Pick a voice of that quality: farhooshan voices`)
+  if (opt.direction && quality !== "natural") throw usage(`--direction works with quality natural; voice "${voiceKey}" is ${quality}.`)
+  if (opt.language && !["auto", "text"].includes(opt.language)) throw usage("--language is auto or text (text = read it in the language it is written in)")
+  const p = await call("khoshkhanPreview", { input: { text, ...(opt.language ? { language: opt.language } : {}) } })
   if (p.blockedReason) throw new CliError(p.blockedReason, { code: "BAD_USER_INPUT" })
   const q = p.quotes.find((x) => x.quality === quality)
   if (!q) throw usage(`Unknown quality "${quality}". Use: ${p.quotes.map((x) => x.quality).join(", ")}`)
@@ -505,7 +511,9 @@ const tts = async (pos, opt) => {
   const job = await call("createKhoshkhanJob", {
     input: {
       text, quality, voiceKey,
-      style: opt.style || "narration",
+      style,
+      ...(opt.direction ? { direction: opt.direction } : {}),
+      ...(opt.language ? { language: opt.language } : {}),
       speed: num(opt, "speed", 1),
       pauseSec: num(opt, "pause", 0.6),
       ...(opt.title ? { title: opt.title } : {}),
@@ -816,7 +824,7 @@ Sign in
   FARHOOSHAN_API_KEY=fh_...           for servers and agents (make a key: ${SITE}/app/api)
 
 Make things
-  farhooshan tts <file|-|text>        text to speech     [--voice --quality --style --speed --music -o out.mp3]
+  farhooshan tts <file|-|text>        text to speech     [--voice --quality --style --direction "..." --language auto|text --speed --music -o out.mp3]
   farhooshan reel <file|-|text>       text to a reel     [--voice --style --image-style --music --site --cta --handle -o out.mp4]
   farhooshan carousel <topic|file>    Instagram carousel [--slides --tone --template --images --url -o out.zip]
   farhooshan transcribe <file>        speech to text     [--mode --raw -o out.txt|srt|vtt|docx]

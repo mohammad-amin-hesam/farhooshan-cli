@@ -19,7 +19,7 @@ Every paid command takes `--quote` (price only, nothing is charged), `--max-cred
 
 | Command | Options |
 |---|---|
-| `tts <file\|-\|text>` | `--voice --quality --style --speed --pause --music --title --format`; `-o` takes `.mp3 .wav .srt` |
+| `tts <file\|-\|text>` | `--voice --quality --style --direction --language auto\|text --speed --pause --music --title --format`; `-o` takes `.mp3 .wav .srt`. Styles `shout rage pain whisper` and `--direction` need a voice of quality `natural` |
 | `reel <file\|-\|text>` | `--voice --style --image-style --caption --aspect --music --site --cta --handle --args JSON --no-render` |
 | `caption <video>` | `--audio FILE` (otherwise ffmpeg extracts it) |
 | `render <clipId>` | the MP4 of a clip you edited |

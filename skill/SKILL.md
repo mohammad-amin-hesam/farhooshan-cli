@@ -26,6 +26,7 @@ Everything on farhooshan.ir is available through the `farhooshan` command, paid 
 farhooshan voices --gender female            # keys, hints, qualities, styles
 farhooshan tts script.txt --voice <key> --quote
 farhooshan tts script.txt --voice <key> --max-credits 6 -o voice.mp3     # .wav and .srt work too
+farhooshan tts line.txt --voice farhad --style shout -o shout.wav         # shout|rage|pain|whisper, or --direction "drunk and laughing"
 
 farhooshan reel script.txt --quote
 farhooshan reel script.txt --voice <key> --image-style cinematic-dark --music auto --max-credits 12 -o reel.mp4
